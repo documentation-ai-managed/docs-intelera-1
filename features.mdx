@@ -1,0 +1,148 @@
+---
+title: Core Features of Intelera
+description: Dive into the essential tools and capabilities that make Intelera ideal for website building and analysis.
+---
+
+## Overview
+
+Intelera empowers you to build professional websites quickly and optimize them with AI insights. You get drag-and-drop tools for intuitive design, a curated template library tailored for small businesses, AI-driven analysis to enhance performance, and comprehensive resource guides to streamline development. These features work together to help you launch sites that convert visitors into customers without needing advanced coding skills.
+
+<Columns cols={2}>
+  <Card title="Drag-and-Drop Builder" icon="mouse-pointer" href="#drag-and-drop">
+    Create layouts visually with real-time previews.
+  </Card>
+  <Card title="AI Site Analyzer" icon="zap" href="#ai-analysis">
+    Get automated recommendations for speed and SEO.
+  </Card>
+  <Card title="Business Templates" icon="layout" href="#templates">
+    Ready-made designs for retail, services, and more.
+  </Card>
+  <Card title="Development Resources" icon="book-open" href="#resources">
+    Guides, docs, and examples at your fingertips.
+  </Card>
+</Columns>
+
+## Drag-and-Drop Design Tools
+
+Build responsive websites effortlessly using Intelera's drag-and-drop interface. You select elements like headers, buttons, and images from a sidebar palette and place them on the canvas. Changes appear instantly, with mobile previews to ensure compatibility across devices.
+
+<Steps>
+  <Step title="Start a New Project" icon="plus">
+    Open Intelera and select `New Site`. Choose a blank canvas or import an existing design.
+  </Step>
+  <Step title="Add Elements">
+    
+````html
+<div class="hero-section">
+  <h1>Welcome to Your Business</h1>
+  <button>Learn More</button>
+</div>
+````
+
+    Drag the `Hero` block and customize text and styles.
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Switch to preview mode, then export as HTML or deploy directly.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use grid snapping for pixel-perfect alignment during drags.
+</Callout>
+
+## Template Library for Small Businesses
+
+Access hundreds of pre-built templates optimized for small businesses. Categories include e-commerce, portfolios, and service sites. Each template comes mobile-ready with SEO basics built-in.
+
+<Tabs>
+  <Tab title="Retail Store" icon="shopping-bag">
+    Ideal for product showcases.
+    
+````html
+<section class="products-grid">
+  <div class="product-card">
+    <img src="shoe.jpg" alt="Running Shoes">
+    <h3>Running Shoes</h3>
+    <p>$89.99</p>
+  </div>
+</section>
+````
+  </Tab>
+  <Tab title="Consulting Firm" icon="users">
+    Professional layouts for services.
+    
+````html
+<section class="services">
+  <h2>Our Expertise</h2>
+  <ul>
+    <li>Web Design</li>
+    <li>SEO Optimization</li>
+  </ul>
+</section>
+````
+  </Tab>
+</Tabs>
+
+## AI-Driven Site Analysis and Optimization
+
+Intelera's AI scans your site for issues like slow load times, broken links, and accessibility gaps. Upload your site URL or HTML, and receive a report with actionable fixes.
+
+```mermaid
+graph TD
+    A[Upload Site] --> B[AI Scan]
+    B --> C[Performance Report]
+    C --> D[Apply Optimizations]
+    D --> E[Rescan & Deploy]
+```
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/analyze', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ url: 'https://yoursite.com' })
+  });
+  const insights = await response.json();
+  console.log(insights.recommendations);
+  ```
+  ```bash
+  curl -X POST https://api.example.com/analyze \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -d '{"url": "https://yoursite.com"}'
+  ```
+</CodeGroup>
+
+<ParamField path="url" param-type="string" required="true">
+  The full URL of your website to analyze.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token from your Intelera dashboard.
+</ParamField>
+
+## Resource Guides for Development
+
+Dive into detailed guides covering advanced customization. From CSS tweaks to integrating third-party APIs, these resources accelerate your workflow.
+
+<ExpandableGroup>
+  <Expandable title="Custom CSS Integration" default-open="true">
+    Inject custom styles post-export.
+    
+````css
+/* Add to your exported HTML */
+.hero-section {
+  background: linear-gradient(135deg, #3B82F6, #1E40AF);
+  padding: 4rem 2rem;
+}
+````
+  </Expandable>
+  <Expandable title="API Webhooks Setup">
+    Receive build notifications.
+    
+    Set webhook URL to `https://your-webhook-url.com/webhook` in settings.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Explore [Quickstart](/quickstart) next to build your first site in under 10 minutes.
+</Callout>

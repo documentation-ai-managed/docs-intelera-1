@@ -1,0 +1,126 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in Intelera.
+---
+
+## Overview
+
+Intelera releases updates regularly to enhance your website design and development experience. You receive new templates, AI-powered analysis tools via documentation.AI, and performance improvements for Mobirise integration. Check this page for detailed changelogs.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to get notifications for new releases.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added AI-driven website analysis with documentation.AI integration for automated code reviews and small business site optimizations.
+- Introduced 20+ new responsive templates optimized for e-commerce and portfolios.
+
+## Improvements
+
+- Enhanced Mobirise export speed by `>40%` for faster local development workflows.
+- Improved drag-and-drop editor with real-time preview updates.
+
+## Bug Fixes
+
+- Fixed template rendering issues on mobile devices.
+- Resolved authentication errors during AI analysis sessions.
+</Update>
+
+<Update label="2024-09-25" description="v2.0.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Launched documentation.AI core engine for generating ready-made analysis reports from your site code.
+- Added collaborative editing mode for teams building small business websites.
+
+## Breaking Changes
+
+- Updated API endpoints to `https://api.intelera.ai/v2` – update your integrations accordingly.
+
+## Bug Fixes
+
+- Patched security vulnerability in template uploader.
+- Fixed crash in Mobirise import for legacy projects.
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+## New Features
+
+- Integrated Mobirise 5.x support for advanced block editing.
+
+## Improvements
+
+- Optimized AI analysis to process sites `>10x` faster.
+
+## Bug Fixes
+
+- Corrected export errors for custom CSS in generated sites.
+- Stabilized dashboard loading for low-bandwidth connections.
+</Update>
+
+## How to Upgrade
+
+Follow these steps to update Intelera in your projects.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run the version check command in your terminal:
+
+    ```bash
+    intelera --version
+    ```
+  </Step>
+  <Step title="Download Latest" icon="download">
+    Get the newest release from the dashboard:
+
+    ```bash
+    curl -L https://dashboard.intelera.ai/releases/latest | bash
+    ```
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Restart your local server and clear cache:
+
+    ```bash
+    intelera restart --clear-cache
+    ```
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test a sample site build to confirm everything works.
+  </Step>
+</Steps>
+
+## Upcoming Roadmap
+
+Discover what's next for Intelera. These features prioritize your feedback from small business users.
+
+<Columns cols={3}>
+  <Card title="AI Code Generator" icon="zap" href="#ai-generator">
+    Generate full website code from natural language prompts using documentation.AI.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#analytics">
+    Real-time performance metrics and SEO suggestions for your sites.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Multi-user editing with version control integration.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap Timeline" default-open="false">
+  View our planned milestones.
+
+  ```mermaid
+  graph TD
+      A[Now] --> B[v2.2.0 Q4 2024]
+      B --> C[v3.0.0 Q1 2025]
+      B --> D[AI Enhancements]
+      C --> E[Full Mobirise Pro]
+      D --> F[Documentation.AI v2]
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Have suggestions? Share them on our feedback portal at `https://feedback.intelera.ai`.
+</Callout>

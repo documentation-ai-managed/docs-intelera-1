@@ -1,0 +1,180 @@
+---
+title: Integrations with Intelera
+description: Extend your website's functionality by connecting Intelera to third-party services and tools.
+---
+
+## Overview
+
+Connect Intelera to your favorite third-party services to automate workflows, track analytics, and process payments. You gain flexibility by integrating with tools like Zapier for automation, Stripe for e-commerce, and Google Analytics for insights. All integrations use secure webhooks and REST APIs hosted at `https://api.example.com`.
+
+<Callout kind="tip">
+  Start with webhooks for real-time updates. Review your Intelera dashboard at `https://dashboard.example.com` to manage connections.
+</Callout>
+
+## Popular Third-Party Integrations
+
+Discover ready-to-use connections that enhance your website built with Intelera.
+
+<Columns cols={3}>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Automate tasks across 5000+ apps. Trigger Intelera events like form submissions to update CRMs.
+  </Card>
+  <Card title="Stripe" icon="credit-card" href="https://stripe.com" target="_blank">
+    Accept payments seamlessly. Sync orders and invoices directly from your Intelera site.
+  </Card>
+  <Card title="Google Analytics" icon="bar-chart-3" href="https://analytics.google.com" target="_blank">
+    Track visitor behavior. Send custom events from Intelera pages to GA4.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to receive real-time notifications from Intelera. Use them for automation like sending leads to your CRM.
+
+<Steps>
+  <Step title="Create Webhook" icon="settings">
+    Log in to your Intelera dashboard. Navigate to **Integrations > Webhooks** and click **New Webhook**.
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, such as `https://your-webhook-url.com/webhook`. Select events like `form.submit` or `user.signup`.
+  </Step>
+  <Step title="Test and Activate" icon="play">
+    Send a test event. Verify the payload in your logs, then activate the webhook.
+  </Step>
+</Steps>
+
+Handle incoming webhooks with this example payload:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    const event = req.body;
+    if (event.type === 'form.submit') {
+      console.log('New lead:', event.data.email);
+      // Integrate with your CRM
+    }
+    res.status(200).json({received: true});
+  });
+
+  app.listen(3000);
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.json
+      if event['type'] == 'form.submit':
+          print('New lead:', event['data']['email'])
+          # Integrate with your CRM
+      return jsonify({'received': True})
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+```mermaid
+sequenceDiagram
+    Intelera->>+Webhook Endpoint: POST /webhook {event}
+    Webhook Endpoint->>CRM: Forward data
+    CRM-->>Webhook Endpoint: ACK
+    Webhook Endpoint->>-Intelera: 200 OK
+```
+
+## E-commerce Integrations
+
+Integrate payment processors using Intelera's API.
+
+<Tabs>
+  <Tab title="Stripe" icon="credit-card">
+    Create a checkout session.
+
+    <ParamField path="session" param-type="object" required="true">
+      Checkout session parameters.
+    </ParamField>
+
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/checkout/stripe', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+      body: JSON.stringify({
+        success_url: 'https://yoursite.com/success',
+        cancel_url: 'https://yoursite.com/cancel'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="PayPal" icon="dollar-sign">
+    Set up PayPal buttons.
+
+    ```javascript
+    // Embed PayPal script and configure
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{ amount: { value: '10.00' } }]
+        });
+      }
+    }).render('#paypal-button-container');
+    ```
+  </Tab>
+</Tabs>
+
+## Analytics and Custom APIs
+
+Track custom events with Google Analytics or build your own integrations.
+
+<ParamField header="X-Intelera-Version" param-type="string" required="false">
+  API version, defaults to `v1`.
+</ParamField>
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl https://api.example.com/v1/analytics/track \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "event": "page_view",
+      "user_id": "user123",
+      "properties": {"page": "/home"}
+    }'
+  ```
+  ```javascript
+  await fetch('https://api.example.com/v1/analytics/track', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      event: 'page_view',
+      user_id: 'user123',
+      properties: { page: '/home' }
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "success": true,
+    "event_id": "evt_abc123"
+  }
+  ```
+</Response>
+
+<Callout kind="alert">
+  Always validate incoming webhooks with HMAC signatures using your secret key.
+</Callout>
+
+## Next Steps
+
+Explore more in the [Quickstart](/quickstart) or [Authentication](/authentication) guides. Test integrations in a sandbox environment first.
